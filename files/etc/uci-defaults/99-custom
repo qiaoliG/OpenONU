@@ -1,0 +1,9 @@
+#!/bin/sh
+# Custom defaults (no secrets): LAN address + WiFi country, avahi off.
+uci -q set network.lan.ipaddr='192.168.0.1'
+uci -q commit network
+uci -q set wireless.radio0.country='CN'
+uci -q set wireless.radio1.country='CN'
+uci -q commit wireless
+[ -x /etc/init.d/avahi-daemon ] && /etc/init.d/avahi-daemon disable
+exit 0
