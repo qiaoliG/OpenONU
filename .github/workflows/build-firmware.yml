@@ -57,6 +57,9 @@ jobs:
           python3 scripts/patch-feeds.py --strict
           ./scripts/feeds update -i
           ./scripts/feeds install -a
+          # wechatpush repo root is the package itself; as a feed its index
+          # generation fails, so clone it straight into package/
+          git clone --depth 1 https://github.com/tty228/luci-app-wechatpush.git package/luci-app-wechatpush
           # Prevent rust/host bootstrap panic when CI=true on GitHub Actions
           if [ -f feeds/packages/lang/rust/Makefile ]; then
             sed -i 's/download-ci-llvm=true/download-ci-llvm=if-unchanged/g' feeds/packages/lang/rust/Makefile
