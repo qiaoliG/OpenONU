@@ -98,6 +98,9 @@ jobs:
           assert_cfg 'CONFIG_TARGET_PER_DEVICE_ROOTFS=y'
           assert_cfg 'CONFIG_PACKAGE_luci-app-airoha-npu=y'
           assert_cfg 'CONFIG_PACKAGE_dnsproxy=y'
+          assert_cfg 'CONFIG_PACKAGE_luci-app-dnsproxy=y'
+          assert_cfg 'CONFIG_PACKAGE_ddns-scripts=y'
+          assert_cfg 'CONFIG_PACKAGE_luci-app-ddns=y'
           assert_cfg 'CONFIG_PACKAGE_luci-app-wechatpush=y'
           for dev in ${{ matrix.devices }}; do
             assert_cfg "CONFIG_TARGET_DEVICE_airoha_${{ matrix.subtarget }}_DEVICE_${dev}=y"
@@ -163,7 +166,7 @@ jobs:
           ### OpenONU HG5585F-CU Custom Build
           - **Kernel**: Linux 7.4 Final
           - **Device**: FiberHome HG5585F-CU (`fiberhome_hg5585f-cu`) only
-          - **Custom**: dnsproxy, ddns-scripts, ttyd, wechatpush preinstalled; dae/honk/upnp/avahi/samba/tailscale/sqm/usb-storage removed; IPTV kept; default LAN 192.168.0.1, WiFi country CN
+          - **Custom**: dnsproxy, ddns-scripts, wechatpush preinstalled; dae/honk/upnp/avahi/samba/tailscale/sqm/ttyd/wireguard removed; IPTV and USB storage kept; default LAN 192.168.0.1/24, WiFi country CN, LuCI bound to LAN only
           - Built from commit `${{ github.sha }}`
           NOTES
           gh release create "$TAG" release_assets/* \
