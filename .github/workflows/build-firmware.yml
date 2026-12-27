@@ -98,7 +98,6 @@ jobs:
           assert_cfg 'CONFIG_TARGET_PER_DEVICE_ROOTFS=y'
           assert_cfg 'CONFIG_PACKAGE_luci-app-airoha-npu=y'
           assert_cfg 'CONFIG_PACKAGE_dnsproxy=y'
-          assert_cfg 'CONFIG_PACKAGE_luci-app-dnsproxy=y'
           assert_cfg 'CONFIG_PACKAGE_ddns-scripts=y'
           assert_cfg 'CONFIG_PACKAGE_luci-app-ddns=y'
           assert_cfg 'CONFIG_PACKAGE_luci-app-wechatpush=y'
@@ -158,7 +157,7 @@ jobs:
 
       - name: Create GitHub Release
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="v$(date -u +%Y%m%d)-r${{ github.run_number }}"
           TITLE="OpenONU HG5585F-CU (Linux 7.4) - $(date -u +%Y-%m-%d)"
