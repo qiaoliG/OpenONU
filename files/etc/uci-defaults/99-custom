@@ -1,0 +1,42 @@
+#!/bin/sh
+# Minimal security-first defaults (no secrets) for HG5585F-CU PPPoE main router.
+
+# LAN address
+uci -q set network.lan.ipaddr='192.168.0.1/24'
+uci -q commit network
+
+# WiFi country code
+uci -q set wireless.radio0.country='CN'
+uci -q set wireless.radio1.country='CN'
+uci -q commit wireless
+
+# LuCI: bind to LAN management address only, force HTTPS, block DNS rebinding/non-RFC1918
+uci -q delete uhttpd.main.listen_http
+uci -q add_list uhttpd.main.listen_http='192.168.0.1:80'
+uci -q delete uhttpd.main.listen_https
+uci -q add_list uhttpd.main.listen_https='192.168.0.1:443'
+uci -q set uhttpd.main.redirect_https='1'
+uci -q set uhttpd.main.rfc1918_filter='1'
+uci -q commit uhttpd
+
+# SSH (dropbear): listen on LAN only (never expose on WAN).
+# PasswordAuth is intentionally kept on first boot until you upload an SSH public key;
+# disable PasswordAuth and RootPasswordAuth after key login is verified.
+uci -q set dropbear.@dropbear[0].Interface='lan'
+uci -q commit dropbear
+
+# Firewall: ensure WAN zone defaults to REJECT for input and forward
+for i in $(seq 0 10); do
+	zname="$(uci -q get firewall.@zone[$i].name)" || break
+	if [ "$zname" = "wan" ]; then
+		uci -q set firewall.@zone[$i].input='REJECT'
+		uci -q set firewall.@zone[$i].forward='REJECT'
+		break
+	fi
+done
+uci -q commit firewall
+
+# Disable avahi-daemon if present
+[ -x /etc/init.d/avahi-daemon ] && /etc/init.d/avahi-daemon disable
+
+exit 0
