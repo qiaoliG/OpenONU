@@ -128,7 +128,8 @@ jobs:
             CONFIG_PACKAGE_luci-app-sqm \
             CONFIG_PACKAGE_kmod-wireguard \
             CONFIG_PACKAGE_tcpdump-mini \
-            CONFIG_PACKAGE_i2c-tools
+            CONFIG_PACKAGE_i2c-tools \
+            CONFIG_PACKAGE_luci-theme-openonu
           do
             assert_not_y "$sym"
           done
@@ -195,11 +196,10 @@ jobs:
           TAG="v$(date -u +%Y%m%d)-r${{ github.run_number }}"
           TITLE="OpenONU HG5585F-CU Minimal (Linux 7.4) - $(date -u +%Y-%m-%d)"
           cat << 'NOTES' > release_notes.md
-          ### OpenONU HG5585F-CU Minimal Security-First Build
-          - **Kernel**: Linux 7.4 Final
-          - **Device**: FiberHome HG5585F-CU (`fiberhome_hg5585f-cu`) only (PPPoE main router)
-          - **Kept**: IPTV (`omcproxy` + `luci-app-iptv`), DDNS, `dnsproxy` (CLI only), `luci-app-wechatpush`, `luci-app-airoha-npu` (with `/dev/mem` + `devmem`), USB 3.0 storage + auto-mount
-          - **Removed**: `dae`, `honk`, `upnp`, `avahi`, `samba`, `tailscale`, `sqm`, `ttyd`, `wireguard`, eBPF/BTF/kprobes, `kmod-mtd-rw`, debug tools
+          ### OpenONU HG5585F-CU Custom Build (Linux 7.4)
+          - **Device**: FiberHome HG5585F-CU (`fiberhome_hg5585f-cu`) only
+          - **Added**: `dnsproxy` (CLI only), `ddns-scripts` (`luci-app-ddns`), `luci-app-wechatpush`
+          - **Removed**: `luci-theme-openonu` (default: `BootstrapLight`), `dae`, `honk`, `upnp`, `samba4`, `hd-idle`, `tailscale`, `sqm`, `ttyd`, `wireguard`, eBPF/BTF/kprobes, `kmod-mtd-rw`, `i2c-tools`, `iperf3`, `nano`, `tcpdump-mini`
           - **Hardening**: LAN `192.168.0.1/24`, WiFi country `CN`, LuCI bound to `192.168.0.1` with HTTPS redirect & RFC1918 filter, Dropbear bound to `lan`, WAN zone input/forward `REJECT`
           - Built from commit `${{ github.sha }}`
           NOTES

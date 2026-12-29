@@ -19,6 +19,13 @@ uci -q set uhttpd.main.redirect_https='1'
 uci -q set uhttpd.main.rfc1918_filter='1'
 uci -q commit uhttpd
 
+# LuCI default theme: BootstrapLight
+if [ -d /www/luci-static/bootstrap-light ]; then
+	uci -q set luci.themes.BootstrapLight='/luci-static/bootstrap-light'
+	uci -q set luci.main.mediaurlbase='/luci-static/bootstrap-light'
+	uci -q commit luci
+fi
+
 # SSH (dropbear): listen on LAN only (never expose on WAN).
 # PasswordAuth is intentionally kept on first boot until you upload an SSH public key;
 # disable PasswordAuth and RootPasswordAuth after key login is verified.
