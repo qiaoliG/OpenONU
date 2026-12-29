@@ -1,5 +1,5 @@
 #!/bin/sh
-# Ensure PON, IPTV, DAE, and Honk configurations survive sysupgrade.
+# Ensure PON, IPTV, and cpufreq configurations survive sysupgrade.
 
 SYSUPGRADE_CONF="/etc/sysupgrade.conf"
 touch "$SYSUPGRADE_CONF"
@@ -7,11 +7,7 @@ touch "$SYSUPGRADE_CONF"
 for entry in \
 	/etc/config/pon \
 	/etc/config/iptv \
-	/etc/config/cpufreq \
-	/etc/config/dae \
-	/etc/dae \
-	/etc/config/honk \
-	/etc/honk
+	/etc/config/cpufreq
 do
 	grep -Fxq "$entry" "$SYSUPGRADE_CONF" || echo "$entry" >> "$SYSUPGRADE_CONF"
 done
