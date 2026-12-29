@@ -96,6 +96,7 @@ jobs:
           assert_cfg 'CONFIG_LINUX_7_4=y'
           assert_cfg 'CONFIG_TARGET_MULTI_PROFILE=y'
           assert_cfg 'CONFIG_TARGET_PER_DEVICE_ROOTFS=y'
+          assert_cfg 'CONFIG_PACKAGE_luci-app-airoha-npu=y'
           assert_cfg 'CONFIG_PACKAGE_dnsproxy=y'
           assert_cfg 'CONFIG_PACKAGE_ddns-scripts=y'
           assert_cfg 'CONFIG_PACKAGE_luci-app-ddns=y'
@@ -116,7 +117,6 @@ jobs:
             CONFIG_KERNEL_KPROBES \
             CONFIG_PACKAGE_kmod-mtd-rw \
             CONFIG_PACKAGE_luci-app-ttyd \
-            CONFIG_PACKAGE_luci-app-airoha-npu \
             CONFIG_PACKAGE_dae \
             CONFIG_PACKAGE_honk \
             CONFIG_PACKAGE_tailscale \
@@ -196,8 +196,8 @@ jobs:
           ### OpenONU HG5585F-CU Minimal Security-First Build
           - **Kernel**: Linux 7.4 Final
           - **Device**: FiberHome HG5585F-CU (`fiberhome_hg5585f-cu`) only (PPPoE main router)
-          - **Kept**: IPTV (`omcproxy` + `luci-app-iptv`), DDNS, `dnsproxy` (CLI only), `luci-app-wechatpush`, USB 3.0 storage + auto-mount
-          - **Removed**: `dae`, `honk`, `upnp`, `avahi`, `samba`, `tailscale`, `sqm`, `ttyd`, `wireguard`, eBPF/BTF/kprobes, `kmod-mtd-rw`, `/dev/mem` + `devmem`, `luci-app-airoha-npu`, debug tools
+          - **Kept**: IPTV (`omcproxy` + `luci-app-iptv`), DDNS, `dnsproxy` (CLI only), `luci-app-wechatpush`, `luci-app-airoha-npu` (without `/dev/mem`/`devmem`), USB 3.0 storage + auto-mount
+          - **Removed**: `dae`, `honk`, `upnp`, `avahi`, `samba`, `tailscale`, `sqm`, `ttyd`, `wireguard`, eBPF/BTF/kprobes, `kmod-mtd-rw`, `/dev/mem` + `devmem`, debug tools
           - **Hardening**: LAN `192.168.0.1/24`, WiFi country `CN`, LuCI bound to `192.168.0.1` with HTTPS redirect & RFC1918 filter, Dropbear bound to `lan`, WAN zone input/forward `REJECT`
           - Built from commit `${{ github.sha }}`
           NOTES
