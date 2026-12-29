@@ -97,6 +97,9 @@ jobs:
           assert_cfg 'CONFIG_TARGET_MULTI_PROFILE=y'
           assert_cfg 'CONFIG_TARGET_PER_DEVICE_ROOTFS=y'
           assert_cfg 'CONFIG_PACKAGE_luci-app-airoha-npu=y'
+          assert_cfg 'CONFIG_PACKAGE_airoha-pon-debug=y'
+          assert_cfg 'CONFIG_PACKAGE_ethtool=y'
+          assert_cfg 'CONFIG_PACKAGE_htop=y'
           assert_cfg 'CONFIG_PACKAGE_dnsproxy=y'
           assert_cfg 'CONFIG_PACKAGE_ddns-scripts=y'
           assert_cfg 'CONFIG_PACKAGE_luci-app-ddns=y'
@@ -125,8 +128,7 @@ jobs:
             CONFIG_PACKAGE_luci-app-sqm \
             CONFIG_PACKAGE_kmod-wireguard \
             CONFIG_PACKAGE_tcpdump-mini \
-            CONFIG_PACKAGE_i2c-tools \
-            CONFIG_PACKAGE_airoha-pon-debug
+            CONFIG_PACKAGE_i2c-tools
           do
             assert_not_y "$sym"
           done
