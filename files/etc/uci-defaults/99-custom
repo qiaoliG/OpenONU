@@ -16,6 +16,6 @@ uci -q set luci.main.mediaurlbase='/luci-static/bootstrap'
 uci -q commit luci
 # Trim package repository list to feeds this device uses.
 [ -f /etc/apk/repositories.d/distfeeds.list ] && \
-  sed -i '/telephony/d; /\/video\//d; /rtl9617c/d; /bcm685xx/d' /etc/apk/repositories.d/distfeeds.list
+  sed -i '/telephony/d; /rtl9617c/d; /bcm685xx/d' /etc/apk/repositories.d/distfeeds.list
 [ -x /etc/init.d/avahi-daemon ] && /etc/init.d/avahi-daemon disable
 exit 0
