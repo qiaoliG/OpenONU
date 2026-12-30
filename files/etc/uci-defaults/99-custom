@@ -1,0 +1,21 @@
+#!/bin/sh
+# Custom defaults (no secrets): LAN address + WiFi country, avahi off.
+uci -q set network.lan.ipaddr='192.168.0.1/24'
+uci -q commit network
+uci -q set wireless.radio0.country='CN'
+uci -q set wireless.radio1.country='CN'
+uci -q commit wireless
+# LuCI only on the LAN management address, never all interfaces.
+uci -q delete uhttpd.main.listen_http
+uci -q add_list uhttpd.main.listen_http='192.168.0.1:80'
+uci -q delete uhttpd.main.listen_https
+uci -q add_list uhttpd.main.listen_https='192.168.0.1:443'
+uci -q commit uhttpd
+# Bootstrap theme by default.
+uci -q set luci.main.mediaurlbase='/luci-static/bootstrap'
+uci -q commit luci
+# Trim package repository list to feeds this device uses.
+[ -f /etc/apk/repositories.d/distfeeds.list ] && \
+  sed -i '/telephony/d; /\/video\//d; /rtl9617c/d; /bcm685xx/d' /etc/apk/repositories.d/distfeeds.list
+[ -x /etc/init.d/avahi-daemon ] && /etc/init.d/avahi-daemon disable
+exit 0
